@@ -5,4 +5,4 @@ Pandas
 NumPy
 Plotly
 Pickle
-SHA-256 Authentication
+
