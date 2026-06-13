@@ -1,5 +1,8 @@
-pandas
-numpy
-scikit-learn
-streamlit
-plotly
+Python
+Streamlit
+Scikit-Learn
+Pandas
+NumPy
+Plotly
+Pickle
+SHA-256 Authentication
