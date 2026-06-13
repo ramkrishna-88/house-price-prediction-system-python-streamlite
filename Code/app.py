@@ -3,8 +3,60 @@ import pickle
 import numpy as np
 import plotly.graph_objects as go
 import math
+from auth import register_user, login_user
 
+if "logged_in" not in st.session_state:
+    st.session_state.logged_in = False
+
+if "page" not in st.session_state:
+    st.session_state.page = "Login"
 st.set_page_config(page_title="House Price Predictor", page_icon="🏠", layout="wide")
+# ---------------- LOGIN / REGISTER ----------------
+
+if not st.session_state.logged_in:
+
+    tab1, tab2 = st.tabs(["🔐 Login", "📝 Register"])
+
+    with tab1:
+        st.title("Login")
+
+        email = st.text_input("Email", key="login_email")
+        password = st.text_input("Password", type="password", key="login_password")
+
+        if st.button("Login"):
+
+            if login_user(email, password):
+                st.session_state.logged_in = True
+                st.success("Login Successful")
+                st.rerun()
+            else:
+                st.error("Invalid Email or Password")
+
+    with tab2:
+        st.title("Registration")
+
+        full_name = st.text_input("Full Name", key="reg_fullname")
+        username = st.text_input("Username", key="reg_username")
+        reg_email = st.text_input("Email", key="reg_email")
+        phone = st.text_input("Phone Number", key="reg_phone")
+        reg_password = st.text_input("Password", type="password", key="reg_password")
+
+        if st.button("Register"):
+
+            success, msg = register_user(
+                full_name,
+                username,
+                reg_email,
+                phone,
+                reg_password
+            )
+
+            if success:
+                st.success(msg)
+            else:
+                st.error(msg)
+
+    st.stop()
 
 # ---------------- CSS ----------------
 st.markdown("""
@@ -337,7 +389,7 @@ with st.sidebar:
 
     if st.button("🚀 Predict Price", key="predict_btn"):
         try:
-            features = np.array([[area, bath, balcony]])
+            features = np.array([[area, bedrooms,bath, balcony]])
             prediction = model.predict(features)
             st.session_state.prediction = round(abs(prediction[0]), 2)
             st.session_state.price_per_sqft = round(st.session_state.prediction * 100000 / area, 0)
@@ -360,6 +412,9 @@ with st.sidebar:
         st.warning("⚠️ Bathrooms > Bedrooms")
     st.success("✔ Model: Random Forest")
     st.markdown("---")
+    if st.button("🚪 Logout"):
+        st.session_state.logged_in = False
+        st.rerun()
     st.caption("Made with ❤️ using Streamlit + Claude AI")
 
 

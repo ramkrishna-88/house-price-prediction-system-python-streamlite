@@ -1,17 +1,15 @@
-### 🎤 House Price Prediction System
+### 🎤 House Price Prediction Dashboard
 
-A Machine Learning-based web application that predicts house prices using property features like 
-
-- area
-- number of bathrooms
-- balconies
+A smart AI-powered House Price Prediction web application built using - - - **Python**
+- **Streamlit**
+- **Machine Learning**
+- **Random Forest Regression**
  
-The project uses a Random Forest Regressor model and provides an interactive dashboard built with Streamlit.
+The application predicts property prices based on property features and provides additional real-estate insights such as floor plans, future price forecasting, location analysis, and property recommendations.
 
 
 ---
 ## Table of Contents
-- <a href="#Project Overview">Project Overview</a>
 - <a href="#Features">Features</a>
 - <a href="#Technologies Used">Technologies Used</a>
 - <a href="#Machine Learning Model">Machine Learning Model</a>
@@ -22,18 +20,13 @@ The project uses a Random Forest Regressor model and provides an interactive das
 - <a href="#Author">Author</a>
 
 ---
-<h2><a class="anchor" id="Project Overview"></a>Project Overview</h2>
-
-This project aims to estimate real estate prices based on user inputs and provide additional insights such as:
-
-- Price trends
-- AI-based property advice
-- Future price predictions
--  Auto-generated floor plans
-- Location & amenities analysis
-
----
 <h2><a class="anchor" id="Features"></a>Features</h2>
+
+- User Authentication
+  - User Registration
+  - Secure Login System
+  - Password Hashing using SHA-256
+  - Logout Functionality
 
 - Price Prediction
   - Predicts house price in Lakhs 
@@ -63,6 +56,11 @@ This project aims to estimate real estate prices based on user inputs and provid
     - Metro
     - Malls
     - Parks
+
+- Locality Score System
+  - Area Evaluation Score
+  - Infrastructure Analysis
+  - Investment Potential Assessment
   
 ---
 <h2><a class="anchor" id="Technologies Used"></a>Technologies Used</h2>
@@ -89,10 +87,12 @@ This project aims to estimate real estate prices based on user inputs and provid
 <h2><a class="anchor" id="Project Structure"></a>Project Structure</h2>
 
 📁 House-Price-Predictor
-│── train.py              
-│── model.pkl             
-│── app.py                
-│── README.md 
+├── app.py 
+├── auth.py 
+├── train.py 
+├── model.pkl 
+├── requirements.txt 
+└── README.md 
 
 --- 
 <h2><a class="anchor" id="WorkFlow"></a>WorkFlow</h2>
