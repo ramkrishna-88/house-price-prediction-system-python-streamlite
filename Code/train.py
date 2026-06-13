@@ -38,5 +38,9 @@ model.fit(X, y)
 
 # Save model
 pickle.dump(model, open('model.pkl', 'wb'))
+<<<<<<< HEAD
 
 print("✅ model.pkl saved successfully!")
+=======
+print("✅ model.pkl saved successfully!")
+>>>>>>> 7cefa63923289a887749f3d2bd5c44a8e95a8f02
