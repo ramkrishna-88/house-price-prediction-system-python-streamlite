@@ -1,8 +1,6 @@
-Python
-Streamlit
-Scikit-Learn
-Pandas
-NumPy
-Plotly
-Pickle
-
+streamlit
+scikit-learn
+pandas
+numpy
+plotly
+joblib
